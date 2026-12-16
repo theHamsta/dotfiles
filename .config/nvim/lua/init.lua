@@ -24,7 +24,7 @@ end
 
 vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 
-local lsp_status = vim.F.npcall(require, "lsp-status")
+local lsp_status = vim.npcall(require, "lsp-status")
 local blink, ok = pcall(require, "blink.cmp")
 local capabilities = {}
 if ok and lsp_status then
@@ -279,14 +279,14 @@ end
 --vim.keymap.set("n", "<PageUp>", require("dap").up, { desc = "DAP up" })
 --vim.keymap.set("n", "<PageDown>", require("dap").down, { desc = "DAP down" })
 
-local neodev = vim.F.npcall(require, "neodev")
+local neodev = vim.npcall(require, "neodev")
 if neodev then
   neodev.setup {
     -- add any options here, or leave empty to use the default settings
   }
 end
 
-local lsp_signature = vim.F.npcall(require, "lsp_signature")
+local lsp_signature = vim.npcall(require, "lsp_signature")
 
 local function on_attach(client, bufnr)
   if client:supports_method "textDocument/inlayHint" or client.name == "rust_analyzer" then
@@ -429,7 +429,7 @@ vim.keymap.set("n", "<leader>nf", function()
   end
 end, { silent = true, noremap = true, desc = "Nerdtree for local files or :e %:h" })
 
-local sg = vim.F.npcall(require, "sg")
+local sg = vim.npcall(require, "sg")
 if sg then
   sg.setup {
     on_attach = function(...)
@@ -898,7 +898,7 @@ lsp_setup("texlab", {
   capabilities = capabilities,
 })
 
-local dap = vim.F.npcall(require, "dap")
+local dap = vim.npcall(require, "dap")
 if dap then
   --  require("dap-python").setup "/usr/bin/python3"
   -- require("dap-python").test_runner = "pytest"
