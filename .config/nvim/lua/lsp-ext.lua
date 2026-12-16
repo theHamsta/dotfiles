@@ -14,14 +14,14 @@ function M.preview_location(location, context, before_context)
     if uri == nil then
         return
     end
-    local bufnr = vim.uri_to_bufnr(uri)
+    local bufnr = vim.uri.to_bufnr(uri)
     if not vim.api.nvim_buf_is_loaded(bufnr) then
         vim.fn.bufload(bufnr)
     end
     local range = location.targetRange or location.range
     local contents =
         vim.api.nvim_buf_get_lines(bufnr, range.start.line - before_context, range["end"].line + 1 + context, false)
-    local filetype = vim.api.nvim_buf_get_option(bufnr, "filetype")
+    local filetype = vim.api.nvim_get_option_value("filetype", { buf = bufnr })
     return vim.lsp.util.open_floating_preview(contents, filetype)
 end
 
@@ -48,34 +48,34 @@ function M.peek_definition()
 end
 
 --function M.update_diagnostics()
-    --local diagnostics = vim.lsp.util.diagnostics_by_buf
+--local diagnostics = vim.lsp.util.diagnostics_by_buf
 
-    --vim.fn.setloclist(0, {}, "r")
-    --local items = {}
-    --for bufnr, d in pairs(diagnostics) do
-        --local current_buf = vim.api.nvim_get_current_buf()
-        --if bufnr ~= current_buf then
-            --break
-        --end
-        --table.sort(
-            --d,
-            --function(a, b)
-                --return a.range.start.line < b.range.start.line
-            --end
-        --)
-        --for _, element in ipairs(d) do
-            --table.insert(
-                --items,
-                --{
-                    --bufnr = bufnr,
-                    --lnum = element.range.start.line + 1,
-                    --vcol = 1,
-                    --col = element.range.start.character + 1,
-                    --text = element.message
-                --}
-            --)
-        --end
-    --end
+--vim.fn.setloclist(0, {}, "r")
+--local items = {}
+--for bufnr, d in pairs(diagnostics) do
+--local current_buf = vim.api.nvim_get_current_buf()
+--if bufnr ~= current_buf then
+--break
+--end
+--table.sort(
+--d,
+--function(a, b)
+--return a.range.start.line < b.range.start.line
+--end
+--)
+--for _, element in ipairs(d) do
+--table.insert(
+--items,
+--{
+--bufnr = bufnr,
+--lnum = element.range.start.line + 1,
+--vcol = 1,
+--col = element.range.start.character + 1,
+--text = element.message
+--}
+--)
+--end
+--end
 
 --vim.lsp.util.set_loclist(items)
 ----vim.fn.setloclist(
@@ -103,8 +103,9 @@ end
 --
 --
 function M.pears_attach()
-    if not vim.tbl_contains({'lisp', 'query'}, vim.bo.filetype) then
-        require 'pears'.attach()
+    if not vim.tbl_contains({ "lisp", "query" }, vim.bo.filetype) then
+        require("pears").attach()
     end
 end
+
 return M

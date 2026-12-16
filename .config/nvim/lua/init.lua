@@ -207,7 +207,7 @@ local function switch_source_header(bufnr)
   local util = require "lspconfig.util"
   bufnr = util.validate_bufnr(bufnr)
   local clangd_client = util.get_active_client_by_name(bufnr, "clangd")
-  local params = { uri = vim.uri_from_bufnr(bufnr) }
+  local params = { uri = vim.uri.from_bufnr(bufnr) }
   if clangd_client then
     clangd_client.request("textDocument/switchSourceHeader", params, function(err, result)
       if err then
@@ -219,7 +219,7 @@ local function switch_source_header(bufnr)
         print "Corresponding file cannot be determined"
         return
       end
-      vim.api.nvim_command("edit " .. vim.uri_to_fname(result))
+      vim.api.nvim_command("edit " .. vim.uri.to_fname(result))
     end, bufnr)
   else
     print "method textDocument/switchSourceHeader is not supported by any servers active on the current buffer"
@@ -1141,7 +1141,9 @@ if dap then
         detached = true,
       },
       vim.schedule_wrap(function(code)
-        handle:close()
+        if handle then
+          handle:close()
+        end
         print("Delve exited with exit code: " .. code)
       end)
     )
