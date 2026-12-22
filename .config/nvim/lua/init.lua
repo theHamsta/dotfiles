@@ -414,7 +414,7 @@ lsp_setup("jdtls", {
     },
   },
 })
-lsp_setup("taplo", { on_attach = on_attach, capabilities = capabilities })
+lsp_setup("tombi", { on_attach = on_attach, capabilities = capabilities })
 
 vim.keymap.set("n", "<leader>nf", function()
   local url = vim.api.nvim_buf_get_name(0)
